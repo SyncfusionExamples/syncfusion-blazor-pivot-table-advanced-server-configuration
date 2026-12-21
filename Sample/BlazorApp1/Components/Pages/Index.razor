@@ -1,0 +1,28 @@
+@page "/"
+@rendermode InteractiveServer
+@using Syncfusion.Blazor.PivotView
+
+<SfPivotView TValue="PivotViewData" Height="350" Width="100%" ShowGroupingBar="true" ShowFieldList="true" AllowCalculatedField="true">
+    <PivotViewDataSourceSettings TValue="PivotViewData" Url="http://localhost:7800/api/pivot/post" Type="Syncfusion.Blazor.PivotView.DataSourceType.JSON" EnableServerSideAggregation="true">
+        <PivotViewRows>
+            <PivotViewRow Name="Sector"></PivotViewRow>
+        </PivotViewRows>
+        <PivotViewColumns>
+            <PivotViewColumn Name="EnerType" Caption="Energy Source"></PivotViewColumn>
+        </PivotViewColumns>
+        <PivotViewValues>
+            <PivotViewValue Name="PowUnits" Caption="Power Units"></PivotViewValue>
+        </PivotViewValues>
+    </PivotViewDataSourceSettings>
+    <PivotViewGroupingBarSettings ShowFilterIcon="true"></PivotViewGroupingBarSettings>
+</SfPivotView>
+
+@code {
+
+    public class PivotViewData
+    {
+        public string Sector { get; set; }
+        public string EnerType { get; set; }
+        public int PowUnits { get; set; }
+    }
+}
